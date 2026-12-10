@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>La Cuiller à Pot, restaurant à Strasbourg</title>
+  <meta name="description" content="Restaurant à Strasbourg : une carte éphémère qui change avec le marché, ouvert du mardi au samedi, midi et soir.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-tone="base">
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="nav" data-nav>
+    <div class="container nav__bar">
+      <a class="wordmark" href="#accueil" aria-label="La Cuiller à Pot, accueil">La Cuiller à Pot</a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#restaurant">Le restaurant</a></li>
+        <li><a href="#carte">La carte</a></li>
+        <li><a href="#carte" data-open-tab="tab-3">Événements</a></li>
+        <li><a href="#contact" data-section="prestations">Prestations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav__end">
+        <p class="status" role="status" aria-live="polite" data-status>
+          <b data-status-state>Du mardi au samedi</b><span class="status__detail" data-status-detail></span>
+        </p>
+        <button class="btn btn--small nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-menu>Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero tone" id="accueil" data-tone="base" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <h1 class="hero__word" id="hero-title" aria-label="Au rythme du marché.">
+          <span class="hero__letters" aria-hidden="true"><span class="w"><span style="--i:0">A</span><span style="--i:1">u</span></span> <span class="w"><span style="--i:2">r</span><span style="--i:3">y</span><span style="--i:4">t</span><span style="--i:5">h</span><span style="--i:6">m</span><span style="--i:7">e</span></span><br><span class="w"><span style="--i:8">d</span><span style="--i:9">u</span></span> <span class="w"><span style="--i:10">m</span><span style="--i:11">a</span><span style="--i:12">r</span><span style="--i:13">c</span><span style="--i:14">h</span><span style="--i:15">é</span><span style="--i:16">.</span></span></span>
+        </h1>
+        <div class="hero__foot">
+          <div class="hero__copy">
+            <p class="lead">Une carte qui change au fil du marché, avec des produits frais.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#contact">Réserver une table</a>
+              <a class="btn" href="#carte">Voir la carte</a>
+            </div>
+          </div>
+          <figure class="award" data-slot="award" data-alt="Badge officiel Tripadvisor Travellers’ Choice 2024, fichier fourni par Tripadvisor">
+            <img src="images/award/tripadvisor-travellers-choice-2024.png" width="527" height="581" alt="Tripadvisor Travellers’ Choice Awards 2024">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Avis clients (rendus depuis le tableau REVIEWS de app.js) -->
+    <section class="reviews tone" data-tone="base" aria-labelledby="reviews-title">
+      <div class="container reviews__head">
+        <h2 id="reviews-title">Ce qu’on nous dit en partant.</h2>
+        <button class="btn btn--small" type="button" data-loop-toggle>Pause</button>
+      </div>
+      <div class="reviews__viewport" data-loop tabindex="0" aria-label="Avis de clients, défilement continu">
+        <ul class="reviews__track" data-reviews>
+          <!-- Rempli par app.js depuis REVIEWS ; cette liste reste affichée si JavaScript est désactivé. -->
+          <li class="review"><blockquote><p>« La carte avait changé, et c’était encore meilleur. »</p></blockquote><p class="review__by">Camille R.</p></li>
+          <li class="review"><blockquote><p>« Tout arrive du marché, et ça se goûte. »</p></blockquote><p class="review__by">Thomas B.</p></li>
+          <li class="review"><blockquote><p>« Une formule du midi qui vaut le détour. »</p></blockquote><p class="review__by">Léa M.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Le mot du chef -->
+    <section class="chef tone tone--deep" id="restaurant" data-tone="deep" aria-label="Le mot du chef">
+      <div class="chef__track">
+        <div class="chef__stage">
+          <div class="container">
+            <figure class="chef__quote">
+              <blockquote><p data-words>Je cuisine ce que le marché me donne. Si un produit n’est pas beau, il n’entre pas en cuisine.</p></blockquote>
+              <figcaption>Le chef</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Photographies en profondeur -->
+    <section class="zflow tone tone--deep" data-tone="deep" aria-labelledby="zflow-title" data-zflow>
+      <div class="zflow__track">
+        <div class="zflow__stage">
+          <div class="container zflow__head">
+            <h2 class="zflow__title" id="zflow-title">Du marché à la cuisine.</h2>
+          </div>
+          <ul class="zflow__photos container">
+            <li class="zflow__item" style="--x:-26; --y:-16; --w:26; --ar:4/3">
+              <figure class="zflow__photo" data-slot="z-1" data-alt="Un étal de marché le matin, légumes de saison">
+                <img src="images/marche/etal-marche.jpg" width="1600" height="1067" alt="Étal de légumes sur un marché provençal, cagettes et ardoises de prix" loading="lazy">
+              </figure>
+            </li>
+            <li class="zflow__item" style="--x:25; --y:14; --w:22; --ar:3/2">
+              <figure class="zflow__photo" data-slot="z-2" data-alt="Radis et légumes frais dans un panier en osier">
+                <img src="images/marche/radis-panier.jpg" width="1600" height="1067" alt="Radis roses et blettes dans un panier en osier au marché" loading="lazy">
+              </figure>
+            </li>
+            <li class="zflow__item" style="--x:-22; --y:20; --w:20; --ar:4/3">
+              <figure class="zflow__photo" data-slot="z-3" data-alt="Carottes et herbes fraîches dans une cagette en bois">
+                <img src="images/marche/carottes-cagette.jpg" width="1600" height="1195" alt="Carottes anciennes et herbes fraîches dans une cagette en bois" loading="lazy">
+              </figure>
+            </li>
+            <li class="zflow__item" style="--x:27; --y:-20; --w:28; --ar:21/9">
+              <figure class="zflow__photo" data-slot="z-4" data-alt="Les mains du chef préparant des fleurs de courgette">
+                <img src="images/marche/fleurs-courgette.jpg" width="1600" height="679" alt="Mains de cuisinier farcissant une fleur de courgette sur une table en bois" loading="lazy">
+              </figure>
+            </li>
+            <li class="zflow__item" style="--x:-28; --y:4; --w:24; --ar:3/2">
+              <figure class="zflow__photo" data-slot="plat-1" data-alt="Un plat de la maison, photographié en salle">
+                <img src="images/plats/saint-jacques.jpg" width="1600" height="1067" alt="Noix de Saint-Jacques et légumes croquants dans une assiette blanche" loading="lazy">
+              </figure>
+            </li>
+            <li class="zflow__item" style="--x:22; --y:-22; --w:24; --ar:3/2">
+              <figure class="zflow__photo" data-slot="plat-2" data-alt="Un plat de la maison, photographié en salle">
+                <img src="images/plats/poisson-truffe.jpg" width="1600" height="1067" alt="Filet de poisson, truffe et pommes fondantes, sauce safranée" loading="lazy">
+              </figure>
+            </li>
+            <li class="zflow__item" style="--x:-18; --y:-24; --w:26; --ar:16/9">
+              <figure class="zflow__photo" data-slot="plat-3" data-alt="Un plat de la maison, photographié en salle">
+                <img src="images/plats/canard.jpg" width="1600" height="893" alt="Magret de canard rosé, légumes et fleurs comestibles" loading="lazy">
+              </figure>
+            </li>
+            <li class="zflow__item" style="--x:28; --y:8; --w:22; --ar:3/2">
+              <figure class="zflow__photo" data-slot="plat-4" data-alt="Un plat de la maison, photographié en salle">
+                <img src="images/plats/boeuf-pistache.jpg" width="1600" height="1067" alt="Pièce de bœuf en croûte de pistache, jus aux fruits rouges" loading="lazy">
+              </figure>
+            </li>
+            <li class="zflow__item" style="--x:-24; --y:16; --w:26; --ar:16/9">
+              <figure class="zflow__photo" data-slot="plat-5" data-alt="Un plat de la maison, photographié en salle">
+                <img src="images/plats/boeuf-assiette-noire.jpg" width="1600" height="897" alt="Bœuf tranché, tomates cerises et baies sur une assiette noire" loading="lazy">
+              </figure>
+            </li>
+            <li class="zflow__item" style="--x:20; --y:-6; --w:26; --ar:16/9">
+              <figure class="zflow__photo" data-slot="plat-6" data-alt="Un plat de la maison, photographié en salle">
+                <img src="images/plats/dessert-groseilles.jpg" width="1600" height="897" alt="Dessert crémeux aux groseilles et sauce chocolat" loading="lazy">
+              </figure>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. La carte -->
+    <section class="carte tone" id="carte" data-tone="base" aria-labelledby="carte-title">
+      <div class="container carte__grid">
+        <div class="carte__side">
+          <h2 id="carte-title">Trois façons de passer à table.</h2>
+          <div class="carte__tabs" role="tablist" aria-label="Nos cartes" aria-orientation="vertical">
+            <button class="carte__tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Carte éphémère</button>
+            <button class="carte__tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Formule retour du marché</button>
+            <button class="carte__tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Retour du marché, spécial fêtes</button>
+          </div>
+        </div>
+
+        <div class="carte__card card">
+          <section class="carte__panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <h3>Carte éphémère</h3>
+            <p>Elle change avec les arrivages. Exemple de ce qu’elle peut proposer :</p>
+            <dl class="menu">
+              <div style="--i:1"><dt>Entrée</dt><dd>Velouté de potimarron, noisettes torréfiées</dd></div>
+              <div style="--i:2"><dt>Plat</dt><dd>Joue de bœuf braisée au pinot noir, purée de céleri</dd></div>
+              <div style="--i:3"><dt>Dessert</dt><dd>Tarte fine aux pommes, crème crue</dd></div>
+            </dl>
+          </section>
+          <section class="carte__panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+            <h3>Formule retour du marché</h3>
+            <p>Entrée, plat, dessert, composés selon le marché.</p>
+            <dl class="menu">
+              <div style="--i:1"><dt>Entrée</dt><dd>Poireaux vinaigrette, œuf mollet</dd></div>
+              <div style="--i:2"><dt>Plat</dt><dd>Filet de sandre, choucroute et beurre blanc</dd></div>
+              <div style="--i:3"><dt>Dessert</dt><dd>Poire pochée, sablé breton</dd></div>
+            </dl>
+          </section>
+          <section class="carte__panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+            <h3>Retour du marché, spécial fêtes</h3>
+            <p>La formule du marché, habillée pour les fêtes.</p>
+            <dl class="menu">
+              <div style="--i:1"><dt>Entrée</dt><dd>Foie gras maison, chutney de coings</dd></div>
+              <div style="--i:2"><dt>Plat</dt><dd>Suprême de volaille, marrons et jus truffé</dd></div>
+              <div style="--i:3"><dt>Dessert</dt><dd>Bûche aux agrumes</dd></div>
+            </dl>
+          </section>
+          <div><a class="btn btn--primary" href="#contact">Réserver une table</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Horaires et contact -->
+    <section class="visit tone tone--light" id="contact" data-tone="light" aria-labelledby="visit-title">
+      <div class="container visit__grid">
+        <div class="visit__hours">
+          <h2 id="visit-title">Du mardi au samedi.</h2>
+          <dl class="times">
+            <div><dt>Le midi</dt><dd>12h à 13h30</dd></div>
+            <div><dt>Le soir</dt><dd>19h à 21h30</dd></div>
+          </dl>
+          <ul class="week" aria-label="Jours d’ouverture" data-week>
+            <li data-day="1">lundi, fermé</li>
+            <li data-day="2" data-open>mardi</li>
+            <li data-day="3" data-open>mercredi</li>
+            <li data-day="4" data-open>jeudi</li>
+            <li data-day="5" data-open>vendredi</li>
+            <li data-day="6" data-open>samedi</li>
+            <li data-day="0">dimanche, fermé</li>
+          </ul>
+          <p class="visit__note">Afin de préserver notre fidèle équipe, le restaurant ferme à 15h et 23h45.</p>
+        </div>
+        <div class="visit__contact">
+          <dl class="contact">
+            <div><dt>Adresse</dt><dd><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=1%20Ruelle%20de%20la%20Cuill%C3%A8re%20%C3%A0%20Pot%2C%20Strasbourg">1 Ruelle de la Cuillère à Pot<br>Strasbourg, France</a></dd></div>
+            <div><dt>Réservations</dt><dd><a class="link nowrap" href="tel:+33388324715">03&nbsp;88&nbsp;32&nbsp;47&nbsp;15</a></dd></div>
+          </dl>
+          <a class="btn btn--primary" href="tel:+33388324715">Réserver une table</a>
+          <a class="icon-link" href="#contact" data-url-needed="instagram" aria-label="La Cuiller à Pot sur Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+            <span>Les arrivages sur Instagram</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer tone" data-tone="base">
+    <div class="container">
+      <p class="footer__statement">Une table vous attend à Strasbourg.</p>
+      <div class="footer__row">
+        <div class="footer__brand">
+          <a class="wordmark" href="#accueil" aria-label="La Cuiller à Pot, retour en haut de page">La Cuiller à Pot</a>
+          <a class="btn btn--primary" href="#contact">Nous contacter</a>
+        </div>
+        <div class="footer__end">
+          <ul class="social" aria-label="Réseaux sociaux">
+            <li><a href="#contact" data-url-needed="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li>
+            <li><a href="#contact" data-url-needed="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+            <li><a href="#contact" data-url-needed="tiktok" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.350 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.150-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+          </ul>
+          <figure class="award" data-slot="award-footer" data-alt="Badge officiel Tripadvisor Travellers’ Choice 2024">
+            <img src="images/award/tripadvisor-travellers-choice-2024.png" width="527" height="581" alt="Tripadvisor Travellers’ Choice Awards 2024" loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <p>© 2026 La Cuiller à Pot, Strasbourg</p>
+        <p data-credits>Photographies : Freepik.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+  document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
