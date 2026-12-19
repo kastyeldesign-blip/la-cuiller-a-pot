@@ -158,11 +158,23 @@ const zflow = document.querySelector('[data-zflow]');
 const zTrack = zflow?.querySelector('.zflow__track');
 const zTitle = zflow?.querySelector('.zflow__title');
 const zItems = zflow ? [...zflow.querySelectorAll('.zflow__item')] : [];
+const zCards = zflow ? [...zflow.querySelectorAll('.zflow__card')] : [];
+const zCardVars = zCards.map((el) => ['--o', '--fx', '--fy', '--fr'].map((n) => parseFloat(el.style.getPropertyValue(n))));
 
 /* profondeur : chaque photo part du fond et traverse l'écran */
-const PERSPECTIVE = 900, SPACING = 1000, ENTER = 650, LEAD = 2400, FAR = 3400;
+const PERSPECTIVE = 900, SPACING = 1000, ENTER = 650, LEAD = 0, FAR = 3400;
+/* la section épinglée se joue en deux temps : d'abord les quatre assiettes, ensuite les plats */
+/* section 3 en trois temps : arrivée des assiettes, leur départ en profondeur, puis les plats */
+/* les quatre assiettes entrent d'elles-mêmes (IN_MS) dès que la section arrive ; le défilement ne pilote que la suite */
+const IN_MS = 1900, CARDS_OUT_FROM = 0.08, CARDS_OUT = 0.15, DISHES_FROM = 0.17;
+const zs = { target: 0, cur: 0, last: 0, running: false, ready: false, slots: null, inStart: -1 };
+/* même fondu en profondeur pour toutes les photos : 100 % devant, 80 %, puis 50 %, puis plus rien */
+const depthFade = (z) => (z >= 250 ? 1
+  : z >= -750 ? 0.8 + 0.2 * (z + 750) / 1000
+  : z >= -1750 ? 0.5 + 0.3 * (z + 1750) / 1000
+  : 0.5 * clamp(1 - (-1750 - z) / 1250));
 const TRAVEL = (zItems.length - 1) * SPACING + ENTER + FAR - LEAD;
-if (root.classList.contains("motion")) zItems.forEach((el) => { const im = el.querySelector("img"); if (im) im.loading = "eager"; });
+if (root.classList.contains("motion")) [...zCards, ...zItems].forEach((el) => { const im = el.querySelector("img"); if (im) im.loading = "eager"; });
 
 function progressOf(track) {
   const r = track.getBoundingClientRect();
@@ -192,36 +204,266 @@ function frame() {
   /* la phrase du chef s'allume mot à mot */
   if (chef && chefTrack) chef.style.setProperty('--p', progressOf(chefTrack).toFixed(4));
 
-  /* tunnel de photos sur l'axe Z */
-  if (zTrack && zItems.length) {
-    const p = progressOf(zTrack);
-    const vw = innerWidth / 100, vh = innerHeight / 100;
-    zItems.forEach((el, i) => {
-      const d = p * TRAVEL - i * SPACING + LEAD;      /* distance travelled since it passed the camera */
-      const z = ENTER - d;
-      const fadeIn = clamp(d / 450);
-      const depth = z >= 250 ? 1
-        : z >= -750 ? 0.8 + 0.2 * (z + 750) / 1000      /* front 100% -> second 80% */
-        : z >= -1750 ? 0.5 + 0.3 * (z + 1750) / 1000    /* second 80% -> third 50% */
-        : 0.5 * clamp(1 - (-1750 - z) / 1250);           /* third 50% -> gone */
-      const o = d < 0 ? 0 : Math.min(fadeIn, depth);
-      const x = parseFloat(el.style.getPropertyValue('--x')) * vw;
-      const yy = parseFloat(el.style.getPropertyValue('--y')) * vh;
-      el.style.opacity = o.toFixed(3);
-      el.style.visibility = o <= 0.001 || z > PERSPECTIVE - 120 ? 'hidden' : 'visible';
-      el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${yy.toFixed(1)}px, ${z.toFixed(1)}px)`;
-    });
+  /* section 3 : la progression du défilement est lissée puis rendue par sa propre boucle */
+  if (zTrack && (zCards.length || zItems.length)) {
+    zs.target = progressOf(zTrack);
+    if (!zs.ready) { zs.ready = true; zs.cur = zs.target; }
+    /* l'entrée se déclenche dès que 40 % de la section est à l'écran, et se rejoue si l'on remonte au-dessus */
+    const zTop = zTrack.getBoundingClientRect().top;
+    if (zs.inStart < 0 && zTop < innerHeight * 0.6) zs.inStart = performance.now();
+    else if (zs.inStart >= 0 && zTop > innerHeight) zs.inStart = -1;
+    kickZ();
   }
 }
-const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+
+function measureZ() {
+  const W = zCards[0]?.offsetParent?.offsetWidth || innerWidth;
+  zs.slots = zCards.map((el) => ({
+    cx: el.offsetLeft + el.offsetWidth / 2, cy: el.offsetTop + el.offsetHeight / 2,
+    w: W, h: el.offsetHeight,
+  }));
+}
+const smooth = (t) => t * t * (3 - 2 * t);
+function drawZ(P, now) {
+  if (!zs.slots) measureZ();
+  /* 1. les quatre assiettes descendent du haut et se répartissent, en courbe, jusqu'à leur place */
+  const arrive = zs.inStart < 0 ? 0 : clamp((now - zs.inStart) / IN_MS);
+  zCards.forEach((el, i) => {
+    const s = zs.slots[i];
+    const [o, , , fr] = zCardVars[i];
+    const t = clamp((arrive - i * 0.12) / 0.64);
+    const e = smooth(t), k = 1 - e;
+    /* départ : au-dessus du cadre, au centre ; la courbe descend d'abord, puis s'ouvre vers chaque place */
+    const sx = s.w / 2 + (i - 1.5) * 14 - s.cx, sy = -(s.h / 2 + 60) - s.cy;
+    const qx = sx * 0.9, qy = sy * 0.12;
+    const x = k * k * sx + 2 * k * e * qx, y = k * k * sy + 2 * k * e * qy;
+    /* 2. ce sont les premières à réagir au défilement : elles reculent dans la profondeur et s'effacent */
+    const u = smooth(clamp((P - CARDS_OUT_FROM - i * 0.025) / CARDS_OUT));
+    const z = -u * 3200;
+    const op = o * clamp(t * 2.2) * Math.min(1, depthFade(z) / depthFade(0));
+    el.style.opacity = op.toFixed(3);
+    el.style.visibility = op <= 0.001 ? 'hidden' : 'visible';
+    el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(1)}px) rotate(${(fr * k).toFixed(3)}deg) scale(${(0.82 + 0.18 * e).toFixed(4)})`;
+  });
+
+  /* 3. puis les plats du cadre « Dishes » prennent le relais, traversent la profondeur et s'effacent */
+  const p = clamp((P - DISHES_FROM) / (1 - DISHES_FROM));
+  const vw = innerWidth / 100, vh = innerHeight / 100;
+  zItems.forEach((el, i) => {
+    const d = p * TRAVEL - i * SPACING + LEAD;
+    const z = ENTER - d;
+    const o = d < 0 ? 0 : Math.min(clamp(d / 450), depthFade(z));
+    const x = parseFloat(el.style.getPropertyValue('--x')) * vw;
+    const yy = parseFloat(el.style.getPropertyValue('--y')) * vh;
+    el.style.opacity = o.toFixed(3);
+    el.style.visibility = o <= 0.001 || z > PERSPECTIVE - 120 ? 'hidden' : 'visible';
+    el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${yy.toFixed(1)}px, ${z.toFixed(1)}px)`;
+  });
+}
+function tickZ(now) {
+  const dt = zs.last ? Math.min(0.05, (now - zs.last) / 1000) : 1 / 60;
+  zs.last = now;
+  const diff = zs.target - zs.cur;
+  zs.cur = Math.abs(diff) < 0.0003 ? zs.target : zs.cur + diff * (1 - Math.exp(-dt * 6));
+  drawZ(zs.cur, now);
+  const entering = zs.inStart >= 0 && now - zs.inStart < IN_MS + 50;
+  if (zs.cur !== zs.target || entering) requestAnimationFrame(tickZ);
+  else { zs.running = false; zs.last = 0; }
+}
+function kickZ() { if (!zs.running) { zs.running = true; requestAnimationFrame(tickZ); } }
+const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } kickDeck(); };
 addEventListener('scroll', request, { passive: true });
-addEventListener('resize', request);
+addEventListener('resize', () => { measureDeck(); zs.slots = null; request(); });
+
+/* ---------- les assiettes du héros : arrivent en flot, suivent la souris, s'effacent au défilement ---------- */
+const deck = document.querySelector('[data-deck]');
+const cards = deck ? [...deck.querySelectorAll('.deck__card')] : [];
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const FLOW_MS = 1300, FLOW_STAGGER = 120;
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const lim = (v, m) => Math.max(-m, Math.min(m, v));
+/* un ressort amorti par axe et par photo : chacune a son propre poids, dépasse à peine, puis se pose */
+const spring = () => ({ x: 0, v: 0 });
+const AXES = ['rx', 'ry', 'rz', 'tx', 'ty'];
+function step(sp, target, k, dt) {
+  const c = 2 * Math.sqrt(k) * 0.7;                 /* amortissement : un léger rebond, jamais de tremblement */
+  sp.v += (k * (target - sp.x) - c * sp.v) * dt;
+  sp.x += sp.v * dt;
+  return Math.abs(sp.v) > 0.02 || Math.abs(target - sp.x) > 0.02;
+}
+const ds = { start: -1, last: 0, running: false, dirty: false, slots: [], px: 0, py: 0, vx: 0, vy: 0, t: 0, inside: false };
+
+function measureDeck() {
+  ds.slots = cards.map((el, i) => {
+    const cx = el.offsetLeft + el.offsetWidth / 2, cy = el.offsetTop + el.offsetHeight / 2;
+    const prev = ds.slots[i];
+    return {
+      cx, cy,
+      k: 60 + i * 14,                                 /* raideur : les photos ne réagissent pas toutes au même rythme */
+      depth: 0.7 + i * 0.18,
+      s: prev?.s || Object.fromEntries(AXES.map((n) => [n, spring()])),
+    };
+  });
+}
+
+function drawDeck(now) {
+  const dt = ds.last ? Math.min(0.034, (now - ds.last) / 1000) : 1 / 60;
+  ds.last = now;
+  const heroH = hero.offsetHeight, y = scrollY;
+  const fade = 1 - clamp((y / heroH - 0.2) / 0.45);                   /* restent en place et s'effacent en quittant le héros */
+  /* la vitesse du geste retombe d'elle-même quand la souris s'arrête */
+  const decay = Math.exp(-dt * 5);
+  ds.vx *= decay; ds.vy *= decay;
+  const box = deck.getBoundingClientRect();
+  let busy = false;
+  cards.forEach((el, i) => {
+    const s = ds.slots[i], sp = s.s;
+    const e = ds.start < 0 ? 0 : easeOut(clamp((now - ds.start - i * FLOW_STAGGER) / FLOW_MS));
+    if (e < 1) busy = true;
+    /* cibles : la photo se tourne vers le pointeur et se balance selon la vitesse du geste */
+    let trx = 0, tryy = 0, ttx = 0, tty = 0, trz = 0;
+    if (ds.inside) {
+      const ax = (ds.px - (box.left + s.cx)) / innerWidth, ay = (ds.py - (box.top + s.cy)) / innerHeight;
+      tryy = lim(ax * 26, 13);
+      trx = lim(-ay * 22, 10);
+      ttx = lim(ax * 28 * s.depth, 22);
+      tty = lim(ay * 20 * s.depth, 16);
+      trz = lim(ax * 3, 2.5);
+    }
+    trz += lim(ds.vx * 0.0035 * s.depth, 8);
+    const targets = { rx: trx, ry: tryy, rz: trz, tx: ttx, ty: tty };
+    for (const n of AXES) if (step(sp[n], targets[n], s.k, dt)) busy = true;
+    /* le flot d'entrée : une courbe depuis le bas de l'écran */
+    const k = 1 - e;
+    const fx = k * k * (-innerWidth * 0.45 - i * 40) + 2 * k * e * (-innerWidth * 0.12);
+    const fy = k * k * (innerHeight * 0.7 + i * 30) + 2 * k * e * (-innerHeight * 0.18);
+    const fr = (-50 + i * 6) * k;
+    const sc = 0.72 + 0.28 * e;
+    const o = clamp(e * 3) * fade;
+    el.style.opacity = o.toFixed(3);
+    el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+    el.style.transform =
+      `translate3d(${(sp.tx.x + fx).toFixed(2)}px, ${(sp.ty.x + fy).toFixed(2)}px, 0) ` +
+      `perspective(1100px) rotateX(${sp.rx.x.toFixed(3)}deg) rotateY(${sp.ry.x.toFixed(3)}deg) ` +
+      `rotate(${(sp.rz.x + fr).toFixed(3)}deg) scale(${sc.toFixed(4)})`;
+  });
+  return busy;
+}
+
+function tickDeck(now) {
+  const more = drawDeck(now) || ds.dirty;
+  ds.dirty = false;
+  if (more && scrollY < hero.offsetHeight * 1.1) requestAnimationFrame(tickDeck);
+  else { ds.running = false; ds.last = 0; }
+}
+function kickDeck() {
+  if (!cards.length || !motionOK() || ds.start < 0) return;
+  ds.dirty = true;
+  if (!ds.running) { ds.running = true; requestAnimationFrame(tickDeck); }
+}
+function startDeck() {
+  if (!cards.length || !motionOK()) return;
+  measureDeck();
+  ds.start = performance.now() + 120;
+  kickDeck();
+}
+addEventListener('pointermove', (e) => {
+  if (!finePointer.matches || e.pointerType !== 'mouse') return;
+  const t = e.timeStamp, gap = (t - ds.t) / 1000;
+  if (ds.inside && gap > 0 && gap < 0.1) {
+    ds.vx = ds.vx * 0.7 + ((e.clientX - ds.px) / gap) * 0.3;
+    ds.vy = ds.vy * 0.7 + ((e.clientY - ds.py) / gap) * 0.3;
+  }
+  ds.px = e.clientX; ds.py = e.clientY; ds.t = t; ds.inside = true;
+  kickDeck();
+}, { passive: true });
+document.documentElement.addEventListener('pointerleave', () => { ds.inside = false; kickDeck(); });
+
+/* ---------- ouverture : le carré de fond s'agrandit jusqu'à devenir la page ---------- */
+const loader = document.querySelector('.loader');
+function reveal() {
+  const tile = loader?.querySelector('.loader__tile');
+  const square = tile?.querySelector('.loader__square');
+  const mark = tile?.querySelector('.loader__mark');
+  if (!square || !root.classList.contains('is-loading')) { root.classList.remove('is-loading'); startDeck(); return; }
+  /* fige la respiration là où elle en est */
+  const from = parseFloat(getComputedStyle(tile).scale) || 1;
+  tile.style.animation = 'none';
+  tile.style.scale = String(from);
+  /* la cuillère redescend par où elle est entrée (le cadre de l'icône la masque), puis le carré grandit */
+  const SINK_MS = 460;
+  const spoon = mark?.querySelector('g');
+  if (spoon) {
+    spoon.style.animation = 'none';
+    spoon.animate([{ transform: 'none' }, { transform: 'translateY(300px)' }], { duration: SINK_MS, easing: 'cubic-bezier(0.55, 0, 0.8, 0.25)', fill: 'forwards' });
+  }
+  const cover = (Math.hypot(innerWidth, innerHeight) / (square.offsetWidth * from)) * 1.04;
+  const radius = getComputedStyle(square).borderRadius;
+  const grow = square.animate(
+    [{ scale: 1, borderRadius: radius }, { scale: cover, borderRadius: '0px' }],
+    { duration: 950, delay: SINK_MS + 20, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' }
+  );
+  grow.finished.then(() => {
+    root.classList.remove('is-loading');
+    loader.remove();
+    startDeck();
+  });
+}
+if (root.classList.contains('is-loading')) {
+  const ready = Promise.all([
+    document.fonts?.ready,
+    ...cards.map((el) => el.querySelector('img')?.decode().catch(() => {})),
+  ]);
+  const atLeast = new Promise((r) => setTimeout(r, 1300));
+  const atMost = new Promise((r) => setTimeout(r, 3500));
+  Promise.race([Promise.all([ready, atLeast]), atMost]).then(reveal);
+} else {
+  startDeck();
+}
 frame();
+
+/* ---------- le chef : son nom ouvre un panneau qui glisse depuis la droite ---------- */
+let lenisRef = null;
+const chefPanel = document.getElementById('chef-panel');
+const chefName = document.querySelector('.chef__name');
+if (chefPanel && chefName && typeof chefPanel.showModal === 'function') {
+  const sheet = chefPanel.querySelector('.chef-panel__sheet');
+  let closing = false;
+  const openChef = () => {
+    if (chefPanel.open) return;
+    root.style.setProperty("--sbw", `${innerWidth - root.clientWidth}px`);
+    chefPanel.showModal();
+    lenisRef?.stop();
+    /* deux images plus tard, pour que la transition parte bien de l'état fermé */
+    requestAnimationFrame(() => requestAnimationFrame(() => chefPanel.classList.add('is-open')));
+  };
+  const finish = () => {
+    if (!closing) return;
+    closing = false;
+    chefPanel.close();
+    lenisRef?.start();
+    chefName.focus({ preventScroll: true });
+  };
+  const closeChef = () => {
+    if (!chefPanel.open || closing) return;
+    closing = true;
+    chefPanel.classList.remove('is-open');
+    if (!motionOK()) return finish();
+    const onEnd = (e) => { if (e.target === sheet && e.propertyName === 'translate') { sheet.removeEventListener('transitionend', onEnd); finish(); } };
+    sheet.addEventListener('transitionend', onEnd);
+    setTimeout(finish, 900);
+  };
+  chefName.addEventListener('click', openChef);
+  chefPanel.querySelector('.chef-panel__close')?.addEventListener('click', closeChef);
+  chefPanel.addEventListener('cancel', (e) => { e.preventDefault(); closeChef(); });
+  chefPanel.addEventListener('click', (e) => { if (e.target === chefPanel) closeChef(); });
+}
 
 /* ---------- défilement doux (Lenis), coupé si mouvement réduit ---------- */
 addEventListener('load', () => {
   if (!motionOK() || typeof window.Lenis !== 'function') return;
   const lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
+  lenisRef = lenis;
   const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
   lenis.on('scroll', request);

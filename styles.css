@@ -22,6 +22,7 @@ body { font-weight: 500; }
   --color-card-rule: oklch(55% 0.100 154);
   --color-scrim: oklch(34% 0.090 156 / 0.55);
   --nav-bg: color-mix(in srgb, #F0EAD6 94%, transparent);
+  --color-loader-mark: #003F1F;
   --tone-ms: 700ms;
 }
 
@@ -88,9 +89,9 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---------- hero (Ledge) ---------- */
 .hero { min-height: 100dvh; display: grid; align-items: end; padding-top: var(--nav-h); padding-bottom: var(--space-2xl); }
-.hero__inner { display: grid; gap: var(--space-xl); }
+.hero__inner { display: grid; gap: clamp(var(--space-xl), 5vw, calc(var(--space-2xl) + var(--space-xs))); }
 .hero__word { max-width: none; font-size: var(--hero-word); line-height: 0.92; letter-spacing: -0.04em; }
-.hero__letters .w { display: inline-block; overflow: clip; padding-block: 0.12em 0.2em; margin-block: -0.12em -0.2em; white-space: nowrap; vertical-align: top; }
+.hero__letters .w { display: inline-block; white-space: nowrap; vertical-align: top; }
 .hero__letters { display: block; }
 .hero__letters .w > span { display: inline-block; --exit: 0; translate: 0 calc(var(--exit) * (-0.1em - var(--i) * 0.02em)); opacity: calc(1 - var(--exit) * (0.5 + var(--i) * 0.035)); }
 .hero__foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: end; }
@@ -100,15 +101,43 @@ html.lenis, html.lenis body { height: auto; }
 .hero__foot .award { grid-column: 11 / span 2; justify-self: end; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero__letters .w > span { animation: letter-rise 620ms var(--ease-out) both; animation-delay: calc(60ms + var(--i) * 14ms); }
-  .hero__copy, .hero__foot .award { animation: settle 560ms var(--ease-out) both; animation-delay: 360ms; }
+  /* after 21st "Soft Blur In" (SmoothUI): each letter lifts out of a soft blur and settles, one after another.
+     backwards fill only, so once it lands the scroll exit owns opacity again */
+  html:not(.is-loading) .hero__letters .w > span { animation: letter-in 1150ms cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(80ms + var(--i) * 42ms); }
+  html:not(.is-loading) :is(.hero__copy, .hero__foot .award) { animation: settle 900ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 640ms; }
+  html:not(.is-loading) .nav__bar { animation: settle 560ms var(--ease-out) both; animation-delay: 200ms; }
 }
-@keyframes letter-rise { from { transform: translateY(108%); } to { transform: none; } }
+@keyframes letter-in { from { opacity: 0; transform: translateY(0.16em); filter: blur(0.09em); } 60% { filter: blur(0); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes settle { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 60rem) {
   .hero__copy { grid-column: 1 / -1; }
   .hero__foot .award { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* ---------- opening: the Figma loading tile (paper square, spoon) grows into the page ---------- */
+.loader { display: none; }
+html.is-loading .loader { position: fixed; inset: 0; z-index: var(--z-tooltip); display: grid; place-items: center; background: var(--color-ink); animation: loader-bail 1ms linear 6s forwards; }
+.loader__tile { --loader-size: 60px; position: relative; width: var(--loader-size); aspect-ratio: 1; animation: loader-in 640ms var(--ease-out) 60ms both, loader-breathe 1400ms var(--ease-in-out) 900ms infinite alternate; }
+.loader__square { position: absolute; inset: 0; background: var(--color-paper); border-radius: calc(var(--loader-size) * 44 / 298); }
+.loader__mark { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--color-loader-mark); }
+.loader__mark g { animation: spoon-rise 720ms var(--ease-out) 300ms both; }
+@keyframes loader-in { from { scale: 0; rotate: -45deg; } to { scale: 1; rotate: 0deg; } }
+@keyframes loader-breathe { to { scale: 0.95; } }
+@keyframes spoon-rise { from { transform: translateY(150px); } to { transform: none; } }
+@keyframes loader-bail { to { visibility: hidden; } }
+
+/* ---------- hero deck: the Figma composition, plates placed around the headline ---------- */
+.hero { position: relative; }
+.hero__inner { position: relative; z-index: var(--z-raised); }
+.hero__deck { position: absolute; z-index: var(--z-base); inset: 0; max-width: var(--container); margin: 0 auto; padding: 0; list-style: none; pointer-events: none; }
+.deck__card { transform-origin: 50% 50%; position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: calc(202.3 / 1440 * 100%); aspect-ratio: 4 / 5; border-radius: var(--radius-control); overflow: clip; background: var(--color-paper-3); }
+.deck__card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html.motion .deck__card { opacity: 0; will-change: transform, opacity; }
+@media (max-width: 60rem) {
+  .hero { padding-top: calc(var(--nav-h) + var(--space-xl) + 14rem + var(--space-xl)); }
+  .hero__deck { inset: calc(var(--nav-h) + var(--space-xl)) var(--gutter) auto; max-width: none; height: 14rem; }
+  .deck__card { --w: min(24vw, 8.5rem); width: var(--w); left: calc(var(--mx) * (100% - var(--w))); top: calc(var(--my) * (14rem - var(--w) * 1.25)); }
 }
 
 /* ---------- award (slot for the official badge) ---------- */
@@ -142,7 +171,43 @@ html:not(.js) [data-loop-toggle] { display: none; }
 .chef__quote { position: relative; z-index: var(--z-raised); margin: 0; display: grid; gap: var(--space-xl); }
 .chef__quote blockquote { margin: 0; }
 .chef__quote blockquote p { max-width: 22ch; font: var(--display-weight) clamp(2.25rem, 6vw, 5.75rem)/1.02 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
-.chef__quote figcaption { font-size: var(--text-md); font-weight: 700; color: var(--color-muted); }
+.chef__quote figcaption { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-xl); row-gap: var(--space-xs); font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); }
+.chef__name { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; margin-block: calc(var(--space-xs) * -1); padding: 0; border: 0; background: none; font: inherit; text-transform: uppercase; color: var(--color-ink-2); cursor: pointer; }
+.chef__name svg { flex: none; transition: translate var(--dur-short) var(--ease-out); }
+.chef__name:hover { color: var(--color-ink); }
+.chef__name:hover svg { translate: 3px 0; }
+.chef__name:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 4px; }
+
+/* ---------- the chef panel (Figma "Frame 7"): a sheet that glides in from the right ---------- */
+
+html:has(.chef-panel[open]) { overflow: hidden; padding-inline-end: var(--sbw, 0px); }
+html:has(.chef-panel[open]) .nav { inset-inline-end: var(--sbw, 0px); }
+.chef-panel { position: fixed; inset: 0 0 0 auto; width: min(447px, 100%); height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--color-card-ink); overflow: visible; }
+.chef-panel::backdrop { background: var(--color-scrim); opacity: 0; transition: opacity 480ms var(--ease-in-out); }
+.chef-panel.is-open::backdrop { opacity: 0.7; transition-duration: 900ms; }
+.chef-panel__sheet { position: relative; height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--color-card); translate: 104% 0; transition: translate 560ms cubic-bezier(0.55, 0, 0.75, 0.2); }
+.chef-panel.is-open .chef-panel__sheet { translate: 0 0; transition: translate 950ms cubic-bezier(0.16, 1, 0.3, 1); }
+.chef-panel__photo { margin: 0; aspect-ratio: 447 / 268; overflow: clip; background: var(--color-paper-3); }
+.chef-panel__photo img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.14; transition: scale 560ms var(--ease-in-out); }
+.chef-panel.is-open .chef-panel__photo img { scale: 1; transition: scale 1400ms cubic-bezier(0.16, 1, 0.3, 1); }
+.chef-panel__body { display: grid; gap: calc(var(--space-lg) + var(--space-xs)); padding: var(--space-md) calc(var(--space-lg) + var(--space-2xs)) var(--space-2xl); }
+.chef-panel__head { display: grid; gap: var(--space-2xs); }
+.chef-panel__name { margin: 0; font: 700 var(--text-sm)/1.55 var(--font-body); color: var(--color-card-ink); }
+.chef-panel__role { margin: 0; font-size: var(--text-xs); color: var(--color-card-muted); }
+.chef-panel__bio { display: grid; gap: 1.55em; }
+.chef-panel__bio p { margin: 0; max-width: 46ch; font: 500 var(--text-md)/1.55 var(--font-body); color: var(--color-card-ink); }
+/* the text settles in after the sheet, line group by line group */
+.chef-panel [data-rise] { opacity: 0; translate: 0 18px; transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out); }
+.chef-panel.is-open [data-rise] { opacity: 1; translate: 0 0; transition: opacity 800ms var(--ease-out), translate 900ms cubic-bezier(0.16, 1, 0.3, 1); transition-delay: 380ms; }
+.chef-panel.is-open .chef-panel__bio [data-rise]:nth-child(1) { transition-delay: 480ms; }
+.chef-panel.is-open .chef-panel__bio [data-rise]:nth-child(2) { transition-delay: 580ms; }
+.chef-panel__close { position: absolute; top: var(--space-md); right: var(--space-md); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); cursor: pointer; opacity: 0; scale: 0.8; transition: opacity 180ms var(--ease-out), scale 180ms var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
+.chef-panel.is-open .chef-panel__close { opacity: 1; scale: 1; transition: opacity 500ms var(--ease-out) 520ms, scale 700ms cubic-bezier(0.16, 1, 0.3, 1) 520ms, background-color var(--dur-micro) var(--ease-out); }
+.chef-panel__close:hover { background: var(--color-paper-2); }
+.chef-panel__close:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .chef-panel::backdrop, .chef-panel__sheet, .chef-panel__photo img, .chef-panel [data-rise], .chef-panel__close, .chef__name svg { transition: none !important; }
+}
 .word { --o: clamp(0.16, calc((var(--p) * (var(--n, 20) + 3) - var(--i, 0)) / 2.2), 1); display: inline-block; opacity: var(--o); translate: 0 calc((1 - var(--o)) * 0.18em); }
 html.motion .chef__track { height: 260dvh; }
 html.motion .chef__stage { position: sticky; top: var(--nav-h); min-height: calc(100dvh - var(--nav-h)); padding-block: 0; }
@@ -150,19 +215,24 @@ html.motion .chef__stage { position: sticky; top: var(--nav-h); min-height: calc
 /* ---------- z-axis tunnel of photographs ---------- */
 .zflow { padding-block: var(--section-gap-s); }
 .zflow__title { margin-bottom: var(--space-2xl); }
-.zflow__photos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap-columns); margin-block: 0; padding-block: 0; list-style: none; }
-.zflow__photo { margin: 0; aspect-ratio: 4 / 3; border-radius: var(--radius-card); }
+.zflow__photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); margin-block: 0; padding-block: 0; list-style: none; }
+.zflow__photo { margin: 0; aspect-ratio: 4 / 5; border-radius: var(--radius-card); }
 .zflow__photo > img { outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; border-radius: var(--radius-card); }
-@media (max-width: 40rem) { .zflow__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .zflow__photos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 html.motion .zflow { padding-block: 0; }
 html.motion .zflow__head { position: relative; z-index: var(--z-raised); display: grid; place-items: center; height: 100%; pointer-events: none; }
 html.motion .zflow__title { margin: 0; max-width: 14ch; text-align: center; font-size: var(--text-display); }
-html.motion .zflow__track { height: 400dvh; }
+html.motion .zflow__track { height: 440dvh; }
 html.motion .zflow__stage { position: sticky; top: 0; height: 100dvh; overflow: clip; perspective: 900px; perspective-origin: 50% 50%; }
 html.motion .zflow__photos { display: block; position: absolute; inset: 0; transform-style: preserve-3d; }
 html.motion .zflow__item { position: absolute; left: 50%; top: 50%; width: min(calc(var(--w) * 1.35vw), calc(var(--w) * 19.4px)); opacity: 0; will-change: transform, opacity; }
-html.motion .zflow__photo { aspect-ratio: var(--ar, 4 / 3); }
+html.motion .zflow__photo { aspect-ratio: 4 / 5; }
+/* the four hero plates: the Figma composition, slid into place as the section arrives */
+html.motion .zflow__card { --box: min(100%, 160svh); position: absolute; left: calc(50% + (var(--x) - 0.5) * var(--box)); top: calc(var(--y) * 100%); width: calc(var(--w) * var(--box)); opacity: 0; will-change: transform, opacity; }
+@media (max-width: 60rem) {
+  html.motion .zflow__card { left: calc(var(--mx) * 100%); top: calc(var(--my) * 100%); width: calc(var(--mw) * 100%); }
+}
 
 /* ---------- la carte (switcher on the one card) ---------- */
 .carte { padding-block: var(--section-gap-l) var(--section-gap); }

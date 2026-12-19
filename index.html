@@ -6,13 +6,19 @@
   <meta name="robots" content="noindex, nofollow">
   <title>La Cuiller à Pot, restaurant à Strasbourg</title>
   <meta name="description" content="Restaurant à Strasbourg : une carte éphémère qui change avec le marché, ouvert du mardi au samedi, midi et soir.">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>(function (d) { d.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion', 'is-loading'); })(document.documentElement);</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-tone="base">
+  <div class="loader" aria-hidden="true">
+    <div class="loader__tile">
+      <span class="loader__square"></span>
+      <svg class="loader__mark" viewBox="0 0 298 298" focusable="false"><g fill="currentColor"><path d="M206 158.212C206 204.324 180.256 225.164 148.5 225.164C116.744 225.164 91 204.324 91 158.212C91 112.1 116.744 44 148.5 44C180.256 44 206 112.1 206 158.212Z"/><path d="M136.435 215H160.565L167 298H130L136.435 215Z"/></g></svg>
+    </div>
+  </div>
   <a class="skip" href="#main">Aller au contenu</a>
 
   <header class="nav" data-nav>
@@ -38,6 +44,12 @@
   <main id="main">
     <!-- 1. Hero -->
     <section class="hero tone" id="accueil" data-tone="base" aria-labelledby="hero-title">
+      <ul class="hero__deck" data-deck aria-label="Quelques assiettes de la maison">
+        <li class="deck__card" style="--x:0.1313; --y:0.1889; --mx:0; --my:0"><img src="images/hero/chaussons.jpg" width="560" height="700" alt="Chaussons dorés, crème et betterave"></li>
+        <li class="deck__card" style="--x:0.6639; --y:0.1167; --mx:0.66; --my:0.06"><img src="images/hero/saumon.jpg" width="560" height="700" alt="Pavé de saumon, sauce au paprika et citron"></li>
+        <li class="deck__card" style="--x:0.4111; --y:0.6478; --mx:0.33; --my:1"><img src="images/hero/salade-poulet.jpg" width="560" height="700" alt="Salade de poulet grillé, avocat et tomates cerises"></li>
+        <li class="deck__card" style="--x:0.7653; --y:0.4833; --mx:1; --my:0.8"><img src="images/hero/salade-hollandaise.jpg" width="560" height="700" alt="Salade de volaille, sauce hollandaise et jeunes pousses"></li>
+      </ul>
       <div class="container hero__inner">
         <h1 class="hero__word" id="hero-title" aria-label="Au rythme du marché.">
           <span class="hero__letters" aria-hidden="true"><span class="w"><span style="--i:0">A</span><span style="--i:1">u</span></span> <span class="w"><span style="--i:2">r</span><span style="--i:3">y</span><span style="--i:4">t</span><span style="--i:5">h</span><span style="--i:6">m</span><span style="--i:7">e</span></span><br><span class="w"><span style="--i:8">d</span><span style="--i:9">u</span></span> <span class="w"><span style="--i:10">m</span><span style="--i:11">a</span><span style="--i:12">r</span><span style="--i:13">c</span><span style="--i:14">h</span><span style="--i:15">é</span><span style="--i:16">.</span></span></span>
@@ -80,12 +92,30 @@
           <div class="container">
             <figure class="chef__quote">
               <blockquote><p data-words>Je cuisine ce que le marché me donne. Si un produit n’est pas beau, il n’entre pas en cuisine.</p></blockquote>
-              <figcaption>Le chef</figcaption>
+              <figcaption class="chef__credit"><span>Le chef</span><button class="chef__name" type="button" aria-haspopup="dialog" aria-controls="chef-panel">Martin Duchamps<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button></figcaption>
             </figure>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Le chef, en panneau latéral (ouvert depuis son nom) -->
+    <dialog class="chef-panel" id="chef-panel" aria-labelledby="chef-panel-name">
+      <div class="chef-panel__sheet">
+        <figure class="chef-panel__photo"><img src="images/equipe/martin-duchamps.jpg" width="689" height="413" alt="Martin Duchamps en cuisine, penché sur une assiette qu’il garnit à la poche" loading="lazy"></figure>
+        <div class="chef-panel__body">
+          <header class="chef-panel__head" data-rise>
+            <h2 class="chef-panel__name" id="chef-panel-name">Martin Duchamps</h2>
+            <p class="chef-panel__role">Chef exécutif &amp; fondateur</p>
+          </header>
+          <div class="chef-panel__bio">
+            <p data-rise>J’ai commencé à cuisiner dans la cuisine de ma mère, à Strasbourg, bien avant de savoir que ce serait mon métier. C’est là que j’ai appris ce qui me guide encore aujourd’hui&nbsp;: une bonne cuisine commence par de bons produits, et par le respect de ceux qui les cultivent.</p>
+            <p data-rise>Après 14 ans passés dans différentes cuisines, en France, j’ai eu envie d’un lieu où je pourrais cuisiner comme je mange vraiment&nbsp;: simplement, au fil des saisons, sans chercher à en mettre plein la vue. Ce lieu, c’est La Cuiller à Pot.</p>
+          </div>
+        </div>
+        <button class="chef-panel__close" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+      </div>
+    </dialog>
 
     <!-- 4. Photographies en profondeur -->
     <section class="zflow tone tone--deep" data-tone="deep" aria-labelledby="zflow-title" data-zflow>
@@ -95,55 +125,38 @@
             <h2 class="zflow__title" id="zflow-title">Du marché à la cuisine.</h2>
           </div>
           <ul class="zflow__photos container">
-            <li class="zflow__item" style="--x:-26; --y:-16; --w:26; --ar:4/3">
-              <figure class="zflow__photo" data-slot="z-1" data-alt="Un étal de marché le matin, légumes de saison">
-                <img src="images/marche/etal-marche.jpg" width="1600" height="1067" alt="Étal de légumes sur un marché provençal, cagettes et ardoises de prix" loading="lazy">
-              </figure>
+            <li class="zflow__card" style="--x:0.3618; --y:0.3456; --w:0.1; --o:0.5; --mx:0.14; --my:0.2; --mw:0.28; --fx:0; --fy:-1; --fr:-8">
+              <figure class="zflow__photo"><img src="images/hero/chaussons.jpg" width="560" height="700" alt="Chaussons dorés, crème et betterave" loading="lazy"></figure>
             </li>
-            <li class="zflow__item" style="--x:25; --y:14; --w:22; --ar:3/2">
-              <figure class="zflow__photo" data-slot="z-2" data-alt="Radis et légumes frais dans un panier en osier">
-                <img src="images/marche/radis-panier.jpg" width="1600" height="1067" alt="Radis roses et blettes dans un panier en osier au marché" loading="lazy">
-              </figure>
+            <li class="zflow__card" style="--x:0.566; --y:0.4378; --w:0.1389; --o:0.8; --mx:0.58; --my:0.5; --mw:0.36; --fx:1; --fy:0.2; --fr:10">
+              <figure class="zflow__photo"><img src="images/hero/salade-hollandaise.jpg" width="560" height="700" alt="Salade de volaille, sauce hollandaise et jeunes pousses" loading="lazy"></figure>
             </li>
-            <li class="zflow__item" style="--x:-22; --y:20; --w:20; --ar:4/3">
-              <figure class="zflow__photo" data-slot="z-3" data-alt="Carottes et herbes fraîches dans une cagette en bois">
-                <img src="images/marche/carottes-cagette.jpg" width="1600" height="1195" alt="Carottes anciennes et herbes fraîches dans une cagette en bois" loading="lazy">
-              </figure>
+            <li class="zflow__card" style="--x:0.0333; --y:0.4578; --w:0.2667; --o:1; --mx:0.04; --my:0.58; --mw:0.5; --fx:-1; --fy:0.3; --fr:-12">
+              <figure class="zflow__photo"><img src="images/hero/saumon.jpg" width="560" height="700" alt="Pavé de saumon, sauce au paprika et citron" loading="lazy"></figure>
             </li>
-            <li class="zflow__item" style="--x:27; --y:-20; --w:28; --ar:21/9">
-              <figure class="zflow__photo" data-slot="z-4" data-alt="Les mains du chef préparant des fleurs de courgette">
-                <img src="images/marche/fleurs-courgette.jpg" width="1600" height="679" alt="Mains de cuisinier farcissant une fleur de courgette sur une table en bois" loading="lazy">
-              </figure>
+            <li class="zflow__card" style="--x:0.7611; --y:0.1333; --w:0.1778; --o:1; --mx:0.56; --my:0.1; --mw:0.4; --fx:1; --fy:-0.4; --fr:9">
+              <figure class="zflow__photo"><img src="images/hero/salade-poulet.jpg" width="560" height="700" alt="Salade de poulet grillé, avocat et tomates cerises" loading="lazy"></figure>
             </li>
-            <li class="zflow__item" style="--x:-28; --y:4; --w:24; --ar:3/2">
-              <figure class="zflow__photo" data-slot="plat-1" data-alt="Un plat de la maison, photographié en salle">
-                <img src="images/plats/saint-jacques.jpg" width="1600" height="1067" alt="Noix de Saint-Jacques et légumes croquants dans une assiette blanche" loading="lazy">
-              </figure>
+            <li class="zflow__item" style="--x:-26; --y:-16; --w:19">
+              <figure class="zflow__photo"><img src="images/plats/salade-tiede.jpg" width="560" height="700" alt="Salade tiède, pommes grenaille, œufs de caille et pistou" loading="lazy"></figure>
             </li>
-            <li class="zflow__item" style="--x:22; --y:-22; --w:24; --ar:3/2">
-              <figure class="zflow__photo" data-slot="plat-2" data-alt="Un plat de la maison, photographié en salle">
-                <img src="images/plats/poisson-truffe.jpg" width="1600" height="1067" alt="Filet de poisson, truffe et pommes fondantes, sauce safranée" loading="lazy">
-              </figure>
+            <li class="zflow__item" style="--x:25; --y:14; --w:16">
+              <figure class="zflow__photo"><img src="images/plats/pommes-hasselback.jpg" width="560" height="700" alt="Pommes de terre rôties en éventail et légumes confits" loading="lazy"></figure>
             </li>
-            <li class="zflow__item" style="--x:-18; --y:-24; --w:26; --ar:16/9">
-              <figure class="zflow__photo" data-slot="plat-3" data-alt="Un plat de la maison, photographié en salle">
-                <img src="images/plats/canard.jpg" width="1600" height="893" alt="Magret de canard rosé, légumes et fleurs comestibles" loading="lazy">
-              </figure>
+            <li class="zflow__item" style="--x:-22; --y:20; --w:14">
+              <figure class="zflow__photo"><img src="images/plats/boeuf-rose.jpg" width="560" height="700" alt="Pièce de bœuf rosée, purée et sauce poivrée" loading="lazy"></figure>
             </li>
-            <li class="zflow__item" style="--x:28; --y:8; --w:22; --ar:3/2">
-              <figure class="zflow__photo" data-slot="plat-4" data-alt="Un plat de la maison, photographié en salle">
-                <img src="images/plats/boeuf-pistache.jpg" width="1600" height="1067" alt="Pièce de bœuf en croûte de pistache, jus aux fruits rouges" loading="lazy">
-              </figure>
+            <li class="zflow__item" style="--x:27; --y:-20; --w:20">
+              <figure class="zflow__photo"><img src="images/plats/salade-burrata.jpg" width="560" height="700" alt="Salade de saison, burrata et agrumes" loading="lazy"></figure>
             </li>
-            <li class="zflow__item" style="--x:-24; --y:16; --w:26; --ar:16/9">
-              <figure class="zflow__photo" data-slot="plat-5" data-alt="Un plat de la maison, photographié en salle">
-                <img src="images/plats/boeuf-assiette-noire.jpg" width="1600" height="897" alt="Bœuf tranché, tomates cerises et baies sur une assiette noire" loading="lazy">
-              </figure>
+            <li class="zflow__item" style="--x:-28; --y:4; --w:17">
+              <figure class="zflow__photo"><img src="images/plats/croquettes-sauce-verte.jpg" width="560" height="700" alt="Croquettes dorées et sauce verte aux herbes" loading="lazy"></figure>
             </li>
-            <li class="zflow__item" style="--x:20; --y:-6; --w:26; --ar:16/9">
-              <figure class="zflow__photo" data-slot="plat-6" data-alt="Un plat de la maison, photographié en salle">
-                <img src="images/plats/dessert-groseilles.jpg" width="1600" height="897" alt="Dessert crémeux aux groseilles et sauce chocolat" loading="lazy">
-              </figure>
+            <li class="zflow__item" style="--x:22; --y:-22; --w:17">
+              <figure class="zflow__photo"><img src="images/plats/saumon-capres.jpg" width="560" height="700" alt="Saumon grillé, câpres, citron et jeunes pousses" loading="lazy"></figure>
+            </li>
+            <li class="zflow__item" style="--x:-18; --y:-24; --w:19">
+              <figure class="zflow__photo"><img src="images/plats/oeufs-benedicte.jpg" width="560" height="700" alt="Œufs pochés, sauce hollandaise et épinards" loading="lazy"></figure>
             </li>
           </ul>
         </div>
